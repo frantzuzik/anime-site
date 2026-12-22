@@ -4,7 +4,6 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Anime ML Project",
-    page_icon="🎌",
     layout="wide"
 )
 
@@ -12,12 +11,12 @@ PROJECT_DIR = Path(__file__).resolve().parent
 
 
 def home_page():
-    st.title("🎌 Предсказание характеристик аниме")
+    st.title("Предсказание характеристик аниме")
 
     st.markdown("""
     ### Добро пожаловать в проект по машинному обучению!
 
-    **Датасет:** `anime-dataset2026.csv`
+    **Датасет:** `anime-dataset-2026.csv`
 
     Информация об аниме: оценки, жанры, студии,
     популярность и другие характеристики.
@@ -26,7 +25,7 @@ def home_page():
     - **Участник 1:** исследование и предсказание рейтинга аниме (Score).
     - **Участник 2:** машинное обучение и предсказание характеристик аниме (Members).
 
-    Используйте меню слева для перехода к лабораторным работам.
+    Используйте верхнее меню для перехода между разделами проекта.
     """)
 
     st.info("Выберите ЛР1 или ЛР2 в меню навигации.")
@@ -43,22 +42,25 @@ pages = {
         st.Page(
             home_page,
             title="Главная",
-            icon="🎌",
             default=True
         )
     ],
+
     "Лабораторные работы": [
         st.Page(
             str(PROJECT_DIR / "pages" / "1_ЛР1_Score.py"),
-            title="ЛР1 — Предсказание рейтинга",
-            icon="📊"
+            title="ЛР1 — Предсказание рейтинга (Score)"
         ),
+
         st.Page(
             str(PROJECT_DIR / "pages" / "2_ЛР2_Members.py"),
-            title="ЛР2 — Машинное обучение",
-            icon="🤖"
+            title="ЛР2 — Предсказание популярности (Members)"
         )
     ]
 }
 
-st.navigation(pages).run()
+pg = st.navigation(pages)
+pg.run()
+
+pg = st.navigation(pages)
+pg.run()
