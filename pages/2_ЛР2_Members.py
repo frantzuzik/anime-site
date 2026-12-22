@@ -17,41 +17,29 @@ from sklearn.pipeline import Pipeline
 
 st.title("🤖 ЛР 2: Машинное обучение (Участник 2)")
 
-# ==========================================
-# БОКОВАЯ ПАНЕЛЬ: ЗАГРУЗКА И НАСТРОЙКИ
-# ==========================================
-st.sidebar.header("📁 Загрузка данных")
-uploaded_file = st.sidebar.file_uploader("Загрузите датасет (CSV)", type="csv")
 
-# Если файл загружен - читаем его, иначе пробуем локальный
+# ==========================================
+# ЗАГРУЗКА ДАННЫХ
+# ==========================================
+
+import utils
+
+st.sidebar.header("📁 Загрузка данных")
+
+uploaded_file = st.sidebar.file_uploader(
+    "Загрузите датасет (CSV)",
+    type="csv"
+)
+
 if uploaded_file is not None:
     df = pd.read_csv(uploaded_file)
 else:
     try:
-        project_dir = Path(__file__).resolve().parent
-        candidates = [
-            project_dir / 'data' / 'anime-dataset-2026.csv',
-            project_dir / 'anime-dataset-2026.csv',
-        ]
-        dataset_path = next((path for path in candidates if path.exists()), candidates[0])
-        df = pd.read_csv(dataset_path)
-        st.sidebar.info("Используется локальный датасет.")
-    except:
-        st.sidebar.error("Файл не найден. Загрузите CSV.")
+        df = utils.load_raw_data()
+        st.sidebar.success("Используется локальный датасет.")
+    except FileNotFoundError as error:
+        st.sidebar.error(str(error))
         st.stop()
-
-st.sidebar.header("⚙️ Настройки задачи")
-task_type = st.sidebar.radio("Тип задачи:", ["Регрессия", "Классификация"])
-
-# Выбор целевой переменной
-default_target = 'Members' if task_type == "Регрессия" else 'Type'
-# Ищем колонку по умолчанию, если её нет - берем первую
-idx = df.columns.get_loc(default_target) if default_target in df.columns else 0
-target_col = st.sidebar.selectbox("Целевая переменная (Y):", df.columns, index=idx)
-
-# Размер тестовой выборки
-test_size = st.sidebar.slider("Размер тестовой выборки (%):", 10, 50, 20) / 100.0
-
 
 # ==========================================
 # ПОДГОТОВКА ДАННЫХ
