@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import streamlit as st
+from pathlib import Path
 
 # ==========================================
 # ФУНКЦИИ УЧАСТНИКА 1 (Для предсказания Score)
@@ -8,9 +9,15 @@ import streamlit as st
 
 # Загрузка исходного датасета
 @st.cache_data
-def load_raw_data(filepath='data/anime-dataset-2026.csv'):
-    df = pd.read_csv(filepath)
-    return df
+def load_raw_data(filepath=None):
+    if filepath is None:
+        project_dir = Path(__file__).resolve().parent
+        candidates = [
+            project_dir / 'data' / 'anime-dataset-2026.csv',
+            project_dir / 'anime-dataset-2026.csv',
+        ]
+        filepath = next((path for path in candidates if path.exists()), candidates[0])
+    return pd.read_csv(filepath)
 
 # Подготовка данных для анализа Score
 def prepare_score_data(df):
