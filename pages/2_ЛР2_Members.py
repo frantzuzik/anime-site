@@ -1,4 +1,5 @@
 import streamlit as st
+from pathlib import Path
 import pandas as pd
 import numpy as np
 import seaborn as sns
@@ -27,7 +28,13 @@ if uploaded_file is not None:
     df = pd.read_csv(uploaded_file)
 else:
     try:
-        df = pd.read_csv('data/anime-dataset-2026.csv')
+        project_dir = Path(__file__).resolve().parent
+        candidates = [
+            project_dir / 'data' / 'anime-dataset-2026.csv',
+            project_dir / 'anime-dataset-2026.csv',
+        ]
+        dataset_path = next((path for path in candidates if path.exists()), candidates[0])
+        df = pd.read_csv(dataset_path)
         st.sidebar.info("Используется локальный датасет.")
     except:
         st.sidebar.error("Файл не найден. Загрузите CSV.")
